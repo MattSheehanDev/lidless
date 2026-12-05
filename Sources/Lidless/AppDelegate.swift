@@ -29,7 +29,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        // Seed before creating the item so a full, notched menu bar doesn't hide it on first run.
+        StatusItemPlacement.seedPreferredPositionIfNeeded()
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        statusItem.autosaveName = StatusItemPlacement.autosaveName
         menu.delegate = self
         menu.autoenablesItems = false
         statusItem.menu = menu

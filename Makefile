@@ -1,9 +1,16 @@
 .PHONY: app run install test package clean
 
-# Command Line Tools builds lose the Swift Testing macro plugin on incremental rebuilds.
+# Command Line Tools does not put Swift Testing on the default search path.
+# The macro plugin can also drop off incremental rebuilds, so we pass it explicitly.
 CLT_DIR := /Library/Developer/CommandLineTools
+CLT_TESTING_FRAMEWORKS := $(CLT_DIR)/Library/Developer/Frameworks
+CLT_TESTING_LIBS := $(CLT_DIR)/Library/Developer/usr/lib
 CLT_TESTING_PLUGINS := $(CLT_DIR)/usr/lib/swift/host/plugins/testing
-TEST_FLAGS := $(if $(filter $(CLT_DIR),$(shell xcode-select -p 2>/dev/null)),-Xswiftc -plugin-path -Xswiftc $(CLT_TESTING_PLUGINS))
+TEST_FLAGS := $(if $(filter $(CLT_DIR),$(shell xcode-select -p 2>/dev/null)),\
+	-Xswiftc -F -Xswiftc $(CLT_TESTING_FRAMEWORKS) \
+	-Xlinker -rpath -Xlinker $(CLT_TESTING_FRAMEWORKS) \
+	-Xlinker -rpath -Xlinker $(CLT_TESTING_LIBS) \
+	-Xswiftc -plugin-path -Xswiftc $(CLT_TESTING_PLUGINS))
 
 test:
 	swift test $(TEST_FLAGS)
