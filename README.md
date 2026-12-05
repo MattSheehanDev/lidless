@@ -10,6 +10,18 @@ Click the cup in the menu bar and pick a duration:
 
 While a session is running the icon fills in and the menu shows a live countdown.
 
+## Screenshots
+
+<img src="docs/screenshots/lidless-menu-icon.png" width="72" alt="The menu bar cup, highlighted while a session is running">
+
+<img src="docs/screenshots/lidless-menu.png" width="360" alt="The menu open with a 30-minute countdown">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/lidless-preferences-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/lidless-preferences-light.png">
+  <img src="docs/screenshots/lidless-preferences-light.png" width="480" alt="The Preferences window">
+</picture>
+
 ## Install
 
 **[Download Lidless.zip](https://github.com/MattSheehanDev/lidless/releases/latest/download/Lidless.zip)** (macOS 14 or later, Apple Silicon and Intel)
